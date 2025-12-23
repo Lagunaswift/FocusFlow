@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['firebase'],
   },
+  webpack: (config, { isServer }) => {
+    // Fix OpenTelemetry optional dependencies
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@opentelemetry/exporter-jaeger': false,
+    };
+    return config;
+  },
 };
 
 export default nextConfig;

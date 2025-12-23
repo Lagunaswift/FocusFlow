@@ -8,7 +8,13 @@
       "Bash(git remote add:*)",
       "Bash(git add:*)",
       "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Squirrel ADHD planner with Firebase authentication\n\nFeatures:\n- Complete Firebase authentication system (email/password)\n- User registration and login pages\n- Password reset functionality\n- User profile management in Firestore\n- Protected routes and anonymous user support\n- User menu with avatar and sign out\n- Firebase configuration with environment variables\n- Firestore security rules for user data protection\n- Comprehensive authentication documentation\n\nAuthentication components:\n- Login, signup, and password reset pages\n- Firebase provider with user state management\n- Authentication utilities and hooks\n- User menu component\n- Protected route wrapper\n\nNote: .env.local included as this is a private repository\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nRequire authentication: redirect to login screen by default\n\nChanges:\n- Removed automatic anonymous sign-in\n- Added AuthGuard component to redirect unauthenticated users to /login\n- Auth pages (login/signup/reset-password) now show without sidebar\n- Users must explicitly sign in to access the app\n- Authenticated users are automatically redirected away from auth pages\n\nThis ensures all users see the sign-in screen first before accessing the planner.\n\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(npm install:*)",
+      "Bash(npm view:*)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []
