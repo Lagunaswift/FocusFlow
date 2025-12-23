@@ -2,7 +2,7 @@
 
 ## Overview
 
-FocusFlow uses Firebase Authentication for user management with email/password authentication and Firestore for storing user profiles and data. The system supports both authenticated users and anonymous users for initial exploration.
+Squirrel uses Firebase Authentication for user management with email/password authentication and Firestore for storing user profiles and data. The system supports both authenticated users and anonymous users for initial exploration.
 
 ## Features
 

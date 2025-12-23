@@ -91,7 +91,7 @@ export default function SignUpPage() {
 
       toast({
         title: "Account created!",
-        description: "Welcome to FocusFlow. Let's get started!",
+        description: "Welcome to Squirrel. Let's get started!",
       });
 
       router.push("/");
@@ -112,7 +112,7 @@ export default function SignUpPage() {
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center">Create Account</CardTitle>
           <CardDescription className="text-center">
-            Join FocusFlow to start managing your ADHD journey
+            Join Squirrel to start managing your ADHD journey
           </CardDescription>
         </CardHeader>
         <CardContent>

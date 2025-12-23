@@ -15,6 +15,7 @@ import { DailyCheckInDialog } from '@/components/app/daily-check-in-dialog';
 import CoinRewardPopup from '@/components/app/coin-reward-popup';
 import { useWeeklyPlanner } from '@/components/app/weekly-planner-state-provider';
 import { UserMenu } from '@/components/auth/user-menu';
+import { AuthGuard } from '@/components/auth/auth-guard';
 
 
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +30,15 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     }
 
     const title = pageTitles[pathname] || 'Squirrel';
+
+    // Check if we're on an auth page (don't show sidebar)
+    const isAuthPage = pathname.startsWith('/login') ||
+                       pathname.startsWith('/signup') ||
+                       pathname.startsWith('/reset-password');
+
+    if (isAuthPage) {
+        return <>{children}</>;
+    }
 
     return (
         <SidebarProvider>
@@ -130,11 +140,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-secondary/30">
         <FirebaseProvider>
-          <WeeklyPlannerStateProvider>
-             <AppWithPopups>
-                {children}
-             </AppWithPopups>
-          </WeeklyPlannerStateProvider>
+          <AuthGuard>
+            <WeeklyPlannerStateProvider>
+               <AppWithPopups>
+                  {children}
+               </AppWithPopups>
+            </WeeklyPlannerStateProvider>
+          </AuthGuard>
         </FirebaseProvider>
         <Toaster />
       </body>

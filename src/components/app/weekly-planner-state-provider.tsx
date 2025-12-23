@@ -223,7 +223,7 @@ const WeeklyPlannerContext = createContext<WeeklyPlannerContextType | undefined>
 export function WeeklyPlannerStateProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
   const { db, userId, isAuthReady } = useAuth();
-  const appId = "focusflow-6wozr";
+  const appId = "Squirrel-6wozr";
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [brainDump, setBrainDump] = useState<BrainDump | null>(null);

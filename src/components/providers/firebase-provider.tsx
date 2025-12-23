@@ -41,12 +41,10 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
           setUserProfile(null);
         }
       } else {
-        // Auto sign-in anonymously if no user
-        try {
-          await signInAnonymously(auth);
-        } catch (error) {
-          console.error("Anonymous sign-in failed:", error);
-        }
+        // No automatic anonymous sign-in - user must explicitly sign in
+        setUser(null);
+        setUserId(null);
+        setUserProfile(null);
       }
       setIsAuthReady(true);
     });

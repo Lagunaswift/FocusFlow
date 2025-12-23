@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-Your FocusFlow authentication system is now fully set up! Here's everything you need to know to start using it.
+Your Squirrel authentication system is now fully set up! Here's everything you need to know to start using it.
 
 ## What's Been Set Up
 
@@ -85,7 +85,7 @@ Your app should be running at [http://localhost:9002](http://localhost:9002)
 ### Check Firebase Console
 
 1. Go to [Firebase Console](https://console.firebase.google.com)
-2. Select your project: `focusflow-6wozr`
+2. Select your project: `Squirrel-6wozr`
 3. Navigate to **Authentication** → **Users**
 4. You should see your test user listed
 

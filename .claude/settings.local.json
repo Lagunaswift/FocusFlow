@@ -6,7 +6,9 @@
       "Bash(tree:*)",
       "Bash(git init:*)",
       "Bash(git remote add:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Squirrel ADHD planner with Firebase authentication\n\nFeatures:\n- Complete Firebase authentication system (email/password)\n- User registration and login pages\n- Password reset functionality\n- User profile management in Firestore\n- Protected routes and anonymous user support\n- User menu with avatar and sign out\n- Firebase configuration with environment variables\n- Firestore security rules for user data protection\n- Comprehensive authentication documentation\n\nAuthentication components:\n- Login, signup, and password reset pages\n- Firebase provider with user state management\n- Authentication utilities and hooks\n- User menu component\n- Protected route wrapper\n\nNote: .env.local included as this is a private repository\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []
