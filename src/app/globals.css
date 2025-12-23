@@ -1,0 +1,236 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm & Cozy Palette - Light Mode */
+    --background: 35 40% 94%; /* Warm cream */
+    --foreground: 25 20% 25%; /* Warm dark brown */
+
+    --card: 35 45% 96%; /* Soft cream white */
+    --card-foreground: 25 20% 25%;
+
+    --popover: 35 45% 96%;
+    --popover-foreground: 25 20% 25%;
+
+    --primary: 12 76% 61%; /* Warm terracotta/coral */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 35% 88%; /* Warm sand */
+    --secondary-foreground: 25 20% 25%;
+
+    --muted: 35 30% 85%; /* Muted cream */
+    --muted-foreground: 25 15% 45%; /* Soft brown */
+
+    --accent: 140 30% 65%; /* Soft sage green */
+    --accent-foreground: 140 30% 15%;
+
+    --destructive: 0 65% 58%; /* Warm red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 82%; /* Warm border */
+    --input: 35 30% 88%; /* Warm input background */
+    --ring: 12 76% 61%; /* Terracotta ring */
+
+    --radius: 0.75rem; /* Softer, more rounded */
+
+    --chart-1: 12 76% 61%; /* Terracotta */
+    --chart-2: 140 30% 65%; /* Sage */
+    --chart-3: 35 65% 60%; /* Warm peach */
+    --chart-4: 25 45% 55%; /* Clay brown */
+    --chart-5: 180 25% 60%; /* Muted teal */
+
+    --sidebar-background: 35 40% 94%;
+    --sidebar-foreground: 25 20% 25%;
+    --sidebar-border: 35 25% 82%;
+    --sidebar-primary: 12 76% 61%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 35% 88%;
+    --sidebar-accent-foreground: 25 20% 25%;
+    --sidebar-ring: 12 76% 61%;
+  }
+
+  .dark {
+    /* Warm & Cozy Palette - Dark Mode */
+    --background: 25 15% 12%; /* Warm dark brown */
+    --foreground: 35 25% 90%; /* Warm light text */
+
+    --card: 25 15% 15%; /* Slightly lighter warm dark */
+    --card-foreground: 35 25% 90%;
+
+    --popover: 25 15% 15%;
+    --popover-foreground: 35 25% 90%;
+
+    --primary: 12 70% 58%; /* Warm terracotta (slightly muted) */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 15% 20%; /* Dark warm brown */
+    --secondary-foreground: 35 25% 90%;
+
+    --muted: 25 12% 25%; /* Muted dark brown */
+    --muted-foreground: 35 20% 65%; /* Muted warm text */
+
+    --accent: 140 25% 55%; /* Muted sage in dark */
+    --accent-foreground: 140 30% 95%;
+
+    --destructive: 0 60% 50%; /* Warm red (darker) */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 12% 25%; /* Warm dark border */
+    --input: 25 12% 25%; /* Warm dark input */
+    --ring: 12 70% 58%; /* Terracotta ring */
+
+    --chart-1: 12 70% 58%; /* Terracotta */
+    --chart-2: 140 25% 55%; /* Sage */
+    --chart-3: 35 60% 55%; /* Warm peach */
+    --chart-4: 25 40% 50%; /* Clay brown */
+    --chart-5: 180 20% 55%; /* Muted teal */
+
+    --sidebar-background: 25 15% 12%;
+    --sidebar-foreground: 35 25% 90%;
+    --sidebar-border: 25 12% 25%;
+    --sidebar-primary: 12 70% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 15% 20%;
+    --sidebar-accent-foreground: 35 25% 90%;
+    --sidebar-ring: 12 70% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Warm & Intentional Priority Colors */
+  .bg-priority-high {
+    @apply bg-orange-100/60 border-orange-300/60;
+  }
+  .bg-priority-medium {
+    @apply bg-amber-100/60 border-amber-300/60;
+  }
+  .bg-priority-low {
+    @apply bg-emerald-100/60 border-emerald-300/60;
+  }
+  .dark .bg-priority-high {
+    @apply bg-orange-950/40 border-orange-800/40;
+  }
+  .dark .bg-priority-medium {
+    @apply bg-amber-950/40 border-amber-800/40;
+  }
+  .dark .bg-priority-low {
+    @apply bg-emerald-950/40 border-emerald-800/40;
+  }
+}
+
+.sprite-frame-viewport {
+  overflow: hidden;
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
+  z-index: 10;
+}
+
+.sprite-image-animated-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  will-change: transform;
+  image-rendering: pixelated !important;
+  -ms-interpolation-mode: nearest-neighbor;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.image-pixelated {
+  image-rendering: pixelated !important;
+  -ms-interpolation-mode: nearest-neighbor;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.5);
+  }
+}
+
+.floating-heart {
+  animation: float-up 1s ease-out forwards;
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Micro-interactions */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes scale-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.3s ease-out;
+}
+
+.animate-sparkle {
+  animation: sparkle 0.6s ease-in-out;
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 0.3s ease-in-out;
+}
+
+.animate-scale-pop {
+  animation: scale-pop 0.2s ease-in-out;
+}

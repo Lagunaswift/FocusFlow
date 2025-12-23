@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User profiles collection - users can only read/write their own profile
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId &&
+                      request.resource.data.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false; // Prevent profile deletion via client
+    }
+
+    // This rule matches all collections directly under a user's specific path within the app's artifacts.
+    // This covers 'tasks' and 'energyLogs' where document IDs are auto-generated.
+    match /artifacts/{appId}/users/{userId}/{collectionName}/{documentId} {
+      // Allow read access if the authenticated user's UID matches the userId in the path
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Allow write access (create, update, delete) if:
+      // 1. The user is authenticated AND
+      // 2. The authenticated user's UID matches the userId in the path AND
+      // 3. For 'create' operations, the incoming data's 'userId' field also matches the path's userId.
+      //    This prevents users from creating documents for other users.
+      // 4. For 'update' and 'delete' operations, the existing document's 'userId' field matches the path's userId.
+      //    This ensures users can only modify/delete their own existing documents.
+      allow write: if request.auth != null && request.auth.uid == userId &&
+                     (request.method == "create" && request.resource.data.userId == userId ||
+                      request.method == "update" && resource.data.userId == userId ||
+                      request.method == "delete" && resource.data.userId == userId);
+    }
+
+    // This specific rule for 'brainDumps' takes precedence for this collection.
+    // It ensures that the document ID is explicitly the userId.
+    match /artifacts/{appId}/users/{userId}/brainDumps/{docId} {
+      // Allow read/update only if authenticated user's UID matches userId in path AND docId is also userId
+      allow read, update: if request.auth != null && request.auth.uid == userId && docId == userId;
+      // Allow create only if authenticated user's UID matches userId in path AND
+      // the incoming data's userId matches the path's userId AND docId is also userId
+      allow create: if request.auth != null && request.auth.uid == userId && request.resource.data.userId == userId && docId == userId;
+    }
+
+    // This specific rule for 'tamagotchiStatus' takes precedence for this collection.
+    // It ensures that the document ID is explicitly "currentCompanion".
+    match /artifacts/{appId}/users/{userId}/tamagotchiStatus/{docId} {
+      // Allow read/update only if authenticated user's UID matches userId in path AND docId is "currentCompanion"
+      allow read, update: if request.auth != null && request.auth.uid == userId && docId == "currentCompanion";
+      // Allow create only if authenticated user's UID matches userId in path AND
+      // the incoming data's userId matches the path's userId AND docId is "currentCompanion"
+      allow create: if request.auth != null && request.auth.uid == userId && request.resource.data.userId == userId && docId == "currentCompanion";
+    }
+  }
+}
