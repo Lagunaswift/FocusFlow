@@ -38,9 +38,9 @@ yarn-error.log*
 next-env.d.ts
 
 .genkit/*
-# Note: .env.local is committed because this is a private repo
-# In production, manage secrets via hosting platform environment variables
+# Environment variables - NEVER commit these files
 .env
+.env.local
 .env.development.local
 .env.test.local
 .env.production.local
